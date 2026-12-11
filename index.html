@@ -3,7 +3,7 @@
 <head>
   <meta name="google-site-verification" content="v3IW232kuDVowSbaNZ1XN1-W8nkeQoj0648eJmy6U0M">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hGmFkKUEgS7E+/QD//Oz14euHz71AC7nd6IvIY1dt30='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I9l9YoCH7wS18reMTwAQA9a2Z4p9UJQQbqL0yV2rwM4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://hooks.zapier.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Виконавча документація для укриттів і доріг — БудКонтроль</title>
 <meta name="description" content="Виконавча документація дистанційно по всій Україні: укриття, дороги, школи, покрівлі, бетонні роботи, мережі. Акти прихованих робіт, журнали, схеми, ПВР.">
@@ -154,6 +154,9 @@ textarea{min-height:110px;resize:vertical}
 .agree input{width:28px;min-height:28px;height:28px;margin-top:2px;flex:none}
 .out{display:none;background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:16px}
 .out.on{display:block}
+.ok{display:none;background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:16px;margin-top:12px}
+.ok.on{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .out pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;margin:8px 0 12px}
 .out .row{display:flex;flex-wrap:wrap;gap:10px}
 .err{color:var(--err);font-size:14px;min-height:20px;font-weight:600}
@@ -409,13 +412,15 @@ h1,h2,h3,summary{text-wrap:balance}
       <label>Що потрібно
         <select id="sv" name="sv"></select></label>
       <label>Об'єкт і обсяг<textarea id="ms" name="ms" placeholder="Наприклад: ремонт дороги 1,2 км, асфальтобетон у два шари; потрібні загальний журнал, акти прихованих робіт і журнал укладання"></textarea></label>
+      <label class="hp" aria-hidden="true">Сайт<input type="text" id="wb" name="website" tabindex="-1" autocomplete="off"></label>
       <label class="agree"><input type="checkbox" id="ag" required><span>Погоджуюсь на обробку персональних даних для відповіді на заявку (<a href="#privacy">умови</a>)</span></label>
       <div class="err" id="er" aria-live="polite"></div>
-      <p class="note">Форма нічого не надсилає сама: ви отримаєте готовий текст заявки і кнопки Telegram, Viber і пошти.</p>
-      <button class="btn pri" type="submit">Підготувати повідомлення</button>
+      <p class="note">Заявка одразу надійде нам. Відповімо протягом робочого дня за вказаним контактом.</p>
+      <button class="btn pri" type="submit" id="sb">Надіслати заявку</button>
     </form>
+    <div class="ok" id="ok" role="status" aria-live="polite"><strong>Дякуємо, заявку отримали.</strong><p>Зв'яжемося з вами протягом робочого дня. Якщо питання термінове, зателефонуйте: <a href="tel:+380675707426">+380&nbsp;67&nbsp;570&nbsp;74&nbsp;26</a>.</p></div>
     <div class="out" id="out" aria-live="polite">
-      <strong>Заявку сформовано. Надішліть її нам одним зі способів:</strong>
+      <strong id="oh">Заявку сформовано. Надішліть її нам одним зі способів:</strong>
       <pre id="txt"></pre>
       <div class="row">
         <button class="btn pri" type="button" id="cp">Скопіювати текст</button>
@@ -457,9 +462,10 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>sel(b));b.addEventListener('
 asel.addEventListener('change',()=>show('acts'));show('acts');
 ['contextmenu','copy','cut','dragstart'].forEach(t=>el('examples').addEventListener(t,e=>e.preventDefault()));
 document.querySelectorAll('.figtabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.figtabs button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});el('fig-s').classList.toggle('off',b.dataset.f!=='s');el('fig-r').classList.toggle('off',b.dataset.f!=='r')}));
+const HOOK='https://hooks.zapier.com/hooks/catch/29650028/SNmFRoBrI4p3mE01/';
 const f=el('f'),er=el('er'),out=el('out'),txt=el('txt');
-f.addEventListener('input',()=>{out.classList.remove('on')});
-f.addEventListener('submit',e=>{
+f.addEventListener('input',()=>{out.classList.remove('on');el('ok').classList.remove('on')});
+f.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=k=>el(k).value.trim();
   for(const k of ['nm','ph'])el(k).setAttribute('aria-invalid',v(k)?'false':'true');
@@ -470,6 +476,19 @@ f.addEventListener('submit',e=>{
   const t=`Заявка з сайту БудКонтроль\nІм'я: ${v('nm')}\nКонтакт: ${v('ph')}\nПослуга: ${v('sv')||'не вказано'}\nОб'єкт: ${v('ms')||'—'}`;
   txt.textContent=t;
   el('ml').href='mailto:budkontrol.pto@gmail.com?subject='+encodeURIComponent('Заявка: '+(v('sv')||'БудКонтроль'))+'&body='+encodeURIComponent(t);
+  const sb=el('sb'),ok=el('ok');
+  out.classList.remove('on');ok.classList.remove('on');
+  sb.disabled=true;sb.textContent='Надсилаємо…';
+  const body=new URLSearchParams({name:v('nm'),contact:v('ph'),service:v('sv'),message:v('ms'),page:location.href,website:el('wb').value});
+  let sent=false;
+  try{
+    const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),10000);
+    await fetch(HOOK,{method:'POST',mode:'no-cors',body,signal:ac.signal});
+    clearTimeout(tm);sent=true;
+  }catch(x){sent=false}
+  sb.disabled=false;sb.textContent='Надіслати заявку';
+  if(sent){f.reset();ok.classList.add('on');ok.scrollIntoView({block:'nearest'});return}
+  el('oh').textContent='Не вдалося надіслати заявку автоматично. Надішліть її нам одним зі способів:';
   out.classList.add('on');out.scrollIntoView({block:'nearest'});
 });
 document.querySelectorAll('.cpgo').forEach(a=>a.addEventListener('click',()=>{try{navigator.clipboard.writeText(txt.textContent).then(()=>{el('cpm').textContent='Текст скопійовано. Вставте його в чат.'}).catch(()=>{})}catch(e){}}));
