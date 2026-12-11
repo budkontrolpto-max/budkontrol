@@ -58,6 +58,9 @@ nav.top a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,main a:focus-visible,footer a:focus-visible{outline:3px solid var(--err);outline-offset:2px}
 .hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.points{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-size:17px;font-weight:500}
+.points li{display:flex;align-items:baseline;gap:10px}
+.points li::before{content:"";flex:none;width:14px;height:4px;background:var(--yel);outline:1px solid var(--asph2);transform:translateY(-4px)}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;padding:0;list-style:none;color:var(--mute);font-size:15px}
 .facts li::before{content:"";display:inline-block;width:14px;height:4px;background:var(--yel);margin-right:8px;vertical-align:middle;outline:1px solid var(--asph2)}
 .fig{position:relative;aspect-ratio:480/404}.fig>svg.off{display:none}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -211,11 +214,12 @@ h1,h2,h3,summary{text-wrap:balance}
 <main id="main">
 <header class="band" id="top"><div class="wrap hero">
   <div>
-    <h1>Виконавча документація для укриттів, доріг, шкіл і&nbsp;покрівель</h1>
-    <p class="lead mt16">Акти прихованих робіт, журнали, виконавчі схеми і ПВР дистанційно. Акт готуємо до підписання в день огляду, комплект на об'єкт коштує від 17&nbsp;500&nbsp;грн. Перед здачею звіряємо всі акти із загальним журналом, щоб технагляд не повертав їх через оформлення.</p>
+    <h1>Виконавча документація, щоб технагляд підписав ваші акти і&nbsp;КБ-2в</h1>
+    <p class="lead mt16">Без підписаних актів прихованих робіт і журналів технагляд не підписує КБ-2в, і замовник не платить за виконані роботи. Ці документи ми готуємо дистанційно для об'єктів у Харкові та по всій Україні.</p>
+    <ul class="points"><li>Загальний журнал робіт і журнал вхідного контролю</li><li>Акти прихованих робіт до підписання в день огляду</li><li>Перевірка комплекту перед здачею: звіряємо акти із загальним журналом</li></ul>
     <div class="cta"><a class="btn pri" href="#contact">Залишити заявку</a><a class="btn sec" href="#examples">Подивитися зразок ВД</a></div>
-    <p class="pricelink"><a href="#services">Усі ціни на послуги</a></p>
-    <ul class="facts"><li>Дистанційно по всій Україні</li><li>Відповідь протягом робочого дня</li><li>Договір і оплата за рахунком</li><li><a href="https://t.me/budkontrol_bot?start=site" target="_blank" rel="noopener">Telegram @budkontrol_bot — найшвидше</a></li></ul>
+    <p class="pricelink">Комплект на об'єкт від 17&nbsp;500&nbsp;грн. <a href="#services">Усі ціни на послуги</a></p>
+    <ul class="facts"><li>Відповідь протягом робочого дня</li><li>Договір і оплата за рахунком</li><li><a href="https://t.me/budkontrol_bot?start=site" target="_blank" rel="noopener">Telegram @budkontrol_bot — найшвидше</a></li></ul>
   </div>
   <div class="figw"><div class="figtabs" role="group" aria-label="Розріз"><button type="button" class="on" data-f="s" aria-pressed="true">Укриття</button><button type="button" data-f="r" aria-pressed="false">Дорога</button></div>
   <div class="fig" role="group" aria-label="Розріз з підписами актів прихованих робіт для кожного шару">
