@@ -3,7 +3,7 @@
 <head>
   <meta name="google-site-verification" content="v3IW232kuDVowSbaNZ1XN1-W8nkeQoj0648eJmy6U0M">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I9l9YoCH7wS18reMTwAQA9a2Z4p9UJQQbqL0yV2rwM4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://hooks.zapier.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0QOV8u6YOJltkhFxPJ+W9vJw8tcfpX7+8oCIO6g3Cmo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Виконавча документація для укриттів і доріг — БудКонтроль</title>
 <meta name="description" content="Виконавча документація дистанційно по всій Україні: укриття, дороги, школи, покрівлі, бетонні роботи, мережі. Акти прихованих робіт, журнали, схеми, ПВР.">
@@ -470,7 +470,7 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>sel(b));b.addEventListener('
 asel.addEventListener('change',()=>show('acts'));show('acts');
 ['contextmenu','copy','cut','dragstart'].forEach(t=>el('examples').addEventListener(t,e=>e.preventDefault()));
 document.querySelectorAll('.figtabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.figtabs button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});el('fig-s').classList.toggle('off',b.dataset.f!=='s');el('fig-r').classList.toggle('off',b.dataset.f!=='r')}));
-const HOOK='https://hooks.zapier.com/hooks/catch/29650028/SNmFRoBrI4p3mE01/';
+const HOOK='https://script.google.com/macros/s/AKfycbwvm1juXWTIQs4fek4ampWlQT33i_T59fMbJXx6htKSWWUgxdkp60MSVQhn8AJUpAdiIA/exec';
 const f=el('f'),er=el('er'),out=el('out'),txt=el('txt');
 f.addEventListener('input',()=>{out.classList.remove('on');el('ok').classList.remove('on')});
 f.addEventListener('submit',async e=>{
