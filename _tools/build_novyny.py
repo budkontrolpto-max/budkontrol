@@ -215,6 +215,23 @@ def build():
         for a in items)
     sm = sm.replace("\n</urlset>", add + "\n</urlset>")
     sm_path.write_text(sm, encoding="utf-8")
+
+    # Кнопка «Новини» у верхньому меню всіх сторінок: дата останнього оновлення
+    if items:
+        d = items[0]["date"]
+        link = (f'<a class="nws" href="/novyny/" title="Оновлено {ua_date(d)}">Новини'
+                f'<small><time datetime="{d.isoformat()}">{d.day:02d}.{d.month:02d}</time></small></a>')
+        pat = re.compile(r'<a class="nws" href="/novyny/"[^>]*>.*?</a>', re.S)
+        changed = 0
+        for f in ROOT.rglob("*.html"):
+            if any(part.startswith((".", "_")) for part in f.relative_to(ROOT).parts):
+                continue
+            s = f.read_text(encoding="utf-8")
+            s2 = pat.sub(link, s)
+            if s2 != s:
+                f.write_text(s2, encoding="utf-8")
+                changed += 1
+        print(f"Дату в меню оновлено на сторінках: {changed}")
     print(f"Зібрано новин: {len(items)}")
 
 
