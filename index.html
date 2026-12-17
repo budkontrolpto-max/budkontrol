@@ -500,8 +500,11 @@ f.addEventListener('submit',async e=>{
   let sent=false;
   try{
     const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),10000);
-    await fetch(HOOK,{method:'POST',mode:'no-cors',body,signal:ac.signal});
-    clearTimeout(tm);sent=true;
+    const r=await fetch(HOOK,{method:'POST',body,signal:ac.signal});
+    const rt=await r.text();
+    clearTimeout(tm);
+    let j=null;try{j=JSON.parse(rt)}catch(e){}
+    sent=r.ok&&(j?(!j.error&&j.ok!==false&&j.success!==false):!/<html|error|exception|помилк/i.test(rt));
   }catch(x){sent=false}
   sb.disabled=false;sb.textContent='Надіслати заявку';
   if(sent){f.reset();ok.classList.add('on');ok.scrollIntoView({block:'nearest'});return}
