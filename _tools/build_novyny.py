@@ -196,7 +196,8 @@ def build():
         '<header class="band"><div class="wrap"><p class="crumbs"><a href="/">БудКонтроль</a> / Новини нормування</p>'
         '<h1>Зміни в будівельному нормуванні</h1><p class="lead mt16">Нові ДБН і ДСТУ, постанови Кабміну, '
         'зміни кошторисних норм, рішення ДІАМ і ЄДЕССБ. До кожної новини пояснюємо, що вона означає для '
-        'журналів, актів прихованих робіт і перевірок.</p></div></header>\n'
+        'журналів, актів прихованих робіт і перевірок.</p>'
+        '<div class="ctabox"><a class="btn sec" href="/statti/">Статті про виконавчу документацію</a></div></div></header>\n'
         f'<section class="band zone"><div class="wrap prose"><ul class="newslist">{lis}</ul></div></section>\n'
         f'<section class="band"><div class="wrap prose"><h2>Послуги</h2>{RELATED}'
         '<div class="ctabox"><a class="btn pri" href="/#contact">Залишити заявку</a></div></div></section>')
