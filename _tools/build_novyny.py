@@ -216,6 +216,8 @@ def build():
     sm = sm.replace("\n</urlset>", add + "\n</urlset>")
     sm_path.write_text(sm, encoding="utf-8")
 
+    build_statti(head_assets, body_start, footer)
+
     # Кнопка «Новини» у верхньому меню всіх сторінок: дата останнього оновлення
     if items:
         d = items[0]["date"]
@@ -233,6 +235,43 @@ def build():
                 changed += 1
         print(f"Дату в меню оновлено на сторінках: {changed}")
     print(f"Зібрано новин: {len(items)}")
+
+
+def build_statti(head_assets, body_start, footer):
+    """Статті з _statti/*.md → /statti/<slug>/ (той самий формат файлу, що й новини).
+    Посилання на статтю в /statti/index.html додається вручну один раз."""
+    src = ROOT / "_statti"
+    if not src.exists():
+        return
+    sm_path = ROOT / "sitemap.xml"
+    sm = sm_path.read_text(encoding="utf-8")
+    for a in (parse(p) for p in sorted(src.glob("*.md"))):
+        url = f"{SITE}/statti/{a['slug']}/"
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "Article", "headline": a["title"], "description": a["description"],
+             "inLanguage": "uk", "mainEntityOfPage": url,
+             "datePublished": a["date"].isoformat(), "dateModified": a.get("updated", a["date"].isoformat()),
+             "image": f"{SITE}/og-image.png",
+             "author": {"@type": "Organization", "name": "БудКонтроль", "url": SITE + "/"},
+             "publisher": {"@type": "Organization", "name": "БудКонтроль"}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "БудКонтроль", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Статті", "item": SITE + "/statti/"},
+                {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}]}
+        main_html = article_html(a).replace(
+            '<a href="/novyny/">Новини нормування</a>', '<a href="/statti/">Статті</a>', 1)
+        d = ROOT / "statti" / a["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(
+            page(head_assets, body_start, footer, title=a["seo_title"] + " — БудКонтроль",
+                 description=a["description"], url=url, og_type="article", ld=ld, main_html=main_html),
+            encoding="utf-8")
+        lastmod = a.get("updated", a["date"].isoformat())
+        entry = f"<url><loc>{url}</loc><lastmod>{lastmod}</lastmod></url>"
+        sm, n = re.subn(rf"<url><loc>{re.escape(url)}</loc>.*?</url>", entry, sm)
+        if not n:
+            sm = sm.replace("\n</urlset>", f"\n  {entry}\n</urlset>")
+    sm_path.write_text(sm, encoding="utf-8")
 
 
 if __name__ == "__main__":
