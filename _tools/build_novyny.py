@@ -55,6 +55,19 @@ RELATED = ('<ul class="related"><li><a href="/akty-prykhovanykh-robit/">Акти
            '<li><a href="/statti/">Статті</a></li></ul>')
 
 
+def related_html(a) -> str:
+    """Поле related у front matter: «/url/ Назва | /url/ Назва». Ці посилання йдуть першими, далі загальні."""
+    items = []
+    for part in a.get("related", "").split("|"):
+        part = part.strip()
+        if part:
+            url, _, name = part.partition(" ")
+            items.append(f'<li><a href="{esc(url)}">{esc(name.strip())}</a></li>')
+    used = {re.search(r'href="([^"]+)"', i).group(1) for i in items}
+    base = [li for li in re.findall(r"<li>.*?</li>", RELATED) if re.search(r'href="([^"]+)"', li).group(1) not in used]
+    return '<ul class="related">' + "".join(items + base) + "</ul>"
+
+
 def ua_date(d: date) -> str:
     return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
 
@@ -140,7 +153,7 @@ def article_html(a):
         '<div class="ctabox"><a class="btn pri" href="/#contact">Залишити заявку</a>'
         '<a class="btn sec" href="https://t.me/budkontrol_bot?start=novyny" target="_blank" rel="noopener">'
         'Написати в Telegram</a></div>'
-        f'<h3>Дивіться також</h3>{RELATED}</div></section>'
+        f'<h3>Дивіться також</h3>{related_html(a)}</div></section>'
     )
 
 
