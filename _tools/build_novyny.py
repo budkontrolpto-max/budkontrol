@@ -308,5 +308,26 @@ def build_statti(head_assets, body_start, footer):
     sm_path.write_text(sm, encoding="utf-8")
 
 
+def fix_csp_hashes():
+    """Перераховує sha256 вбудованих <script> у CSP. Без цього браузер блокує скрипт після будь-якої правки
+    (форма заявки і зразки на головній перестають працювати)."""
+    import base64, hashlib
+    for f in ROOT.glob("**/*.html"):
+        if any(part.startswith("_") or part == ".git" for part in f.relative_to(ROOT).parts):
+            continue
+        s = f.read_text(encoding="utf-8")
+        scripts = re.findall(r"<script>(.*?)</script>", s, re.S)
+        if not scripts or "script-src 'sha256-" not in s:
+            continue
+        hashes = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(js.encode()).digest()).decode() + "'"
+                          for js in scripts)
+        new = re.sub(r"script-src (?:'sha256-[^']+'\s*)+", "script-src " + hashes + " ", s, count=1)
+        new = new.replace("script-src " + hashes + " ;", "script-src " + hashes + ";")
+        if new != s:
+            f.write_text(new, encoding="utf-8")
+            print(f"CSP-хеш скрипта оновлено: {f.relative_to(ROOT)}")
+
+
 if __name__ == "__main__":
     build()
+    fix_csp_hashes()
