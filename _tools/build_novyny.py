@@ -55,9 +55,29 @@ RELATED = ('<ul class="related"><li><a href="/akty-prykhovanykh-robit/">Акти
            '<li><a href="/statti/">Статті</a></li></ul>')
 
 
+# Теми для автоматичних посилань «Дивіться також», коли в статті немає поля related
+TOPICS = [
+    ("/vykonavcha-dokumentatsiia-ukryttia/", "Виконавча документація на укриття", ["укритт", "захисн споруд", "сховищ"]),
+    ("/vykonavcha-dokumentatsiia-dorohy/", "Виконавча документація на дороги і тротуари", ["асфальт", "дорог"]),
+    ("/vykonavcha-dokumentatsiia-merezhi/", "Виконавча документація на зовнішні мережі", ["свердловин", "тепломереж", "теплових мереж", "водопровід", "водопостачан", "каналізац", "трубопровод"]),
+    ("/vykonavcha-dokumentatsiia-pokrivlia/", "Виконавча документація на покрівлю", ["покрівл"]),
+    ("/zhurnal-betonnykh-robit/", "Журнал бетонних робіт", [r"(?<!асфальто)бетон"]),
+    ("/pvr/", "Проєкт виконання робіт (ПВР)", ["пвр", "проєкт виконання робіт", "проєкту виконання робіт"]),
+]
+
+
 def related_html(a) -> str:
     """Поле related у front matter: «/url/ Назва | /url/ Назва». Ці посилання йдуть першими, далі загальні."""
     items = []
+    if not a.get("related", "").strip():
+        text = (a["title"] + " " + re.sub(r"<[^>]+>", " ", a["body"])).lower()
+        scores = []
+        for url, name, keys in TOPICS:
+            n = sum(len(re.findall(k, text)) for k in keys)
+            if n >= 3:
+                scores.append((n, url, name))
+        for n, url, name in sorted(scores, reverse=True)[:3]:
+            items.append(f'<li><a href="{url}">{esc(name)}</a></li>')
     for part in a.get("related", "").split("|"):
         part = part.strip()
         if part:
