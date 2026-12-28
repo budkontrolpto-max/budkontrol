@@ -1,17 +1,22 @@
 User-agent: *
 Allow: /
 
-# Пошук і відповіді ChatGPT, Claude, Gemini, Perplexity, Copilot
+# Пошук і відповіді ChatGPT, Claude, Perplexity, Copilot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
-User-agent: GPTBot
 User-agent: Claude-SearchBot
 User-agent: Claude-User
-User-agent: ClaudeBot
-User-agent: Google-Extended
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Bingbot
 Allow: /
+
+# Збір текстів для навчання моделей заборонено (на пошук не впливає)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Applebot-Extended
+Disallow: /
 
 Sitemap: https://budkontrol.com.ua/sitemap.xml
