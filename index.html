@@ -3,7 +3,7 @@
 <head>
   <meta name="google-site-verification" content="v3IW232kuDVowSbaNZ1XN1-W8nkeQoj0648eJmy6U0M">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QpSs/7IIC1LdBmEMaRHzkl46XnDLKNnmEJ3dQtikKVM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-urCXrnjy0bO+TzI8sAglbcHIxigqU56sgNWMXrPbtOE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Виконавча документація, Харків: акти, журнали, ПВР — БудКонтроль</title>
 <meta name="description" content="Виконавча документація дистанційно по всій Україні: укриття, дороги, школи, покрівлі, бетонні роботи, мережі. Акти прихованих робіт, журнали, схеми, ПВР.">
@@ -469,6 +469,7 @@ const H=["Послуга","Що входить","Ціна","Термін"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const el=k=>document.getElementById(k);
 el('sv').innerHTML='<option value="">Оберіть, що потрібно</option><option>Технагляд повернув акти, терміново</option>'+prices.map(r=>`<option>${esc(r[0])}</option>`).join('')+'<option>Інше / не знаю</option>';
+{const sv=el('sv'),SV={akty:'Акти прихованих робіт',zhurnal:'Загальний журнал робіт'};for(const t of Object.values(SV)){const o=document.createElement('option');o.textContent=t;sv.appendChild(o)}const k=new URLSearchParams(location.search).get('posluha');if(k&&Object.prototype.hasOwnProperty.call(SV,k))sv.value=SV[k];}
 const DOCS=JSON.parse(el('docs').textContent);const exp=el('exp');
 const tabs=[...document.querySelectorAll('.tabs [role=tab]')],pick=el('actpick'),asel=el('actsel'),dv=el('doc');
 asel.innerHTML=DOCS.acts.map((a,i)=>`<option value="${i}">№ ${a.n} — ${esc(a.name)}</option>`).join('');
